@@ -1,0 +1,100 @@
+/* Chỉ quét src/: tránh Tailwind sinh class thừa từ docs/ và .claude/skills/ */
+@import "tailwindcss" source("../src");
+
+/* Design tokens — xem docs/DESIGN_SYSTEM.md. Component chỉ dùng token ngữ nghĩa, không dùng hex trực tiếp. */
+@theme {
+  --font-sans: "Be Vietnam Pro", "Noto Sans", system-ui, sans-serif;
+  --font-serif: "Lora", "Noto Serif", Georgia, serif;
+
+  /* Primitive */
+  --color-paper-50: #FDFBF8;
+  --color-paper-100: #FAF7F2;
+  --color-paper-200: #F3EDE4;
+  --color-paper-300: #E7E0D6;
+  --color-ink-500: #78716C; /* chỉ cho icon/viền, không dùng cho chữ */
+  --color-ink-600: #57534E;
+  --color-ink-700: #44403C;
+  --color-ink-900: #1C1917;
+  --color-son-50: #F5E9E7;
+  --color-son-600: #8B2E2A;
+  --color-son-700: #6F2421;
+  --color-dong-400: #B08D57; /* chỉ trang trí, không dùng cho chữ */
+  --color-dong-700: #7A5C2E;
+
+  /* Semantic */
+  --color-bg: var(--color-paper-100);
+  --color-surface: #FFFFFF;
+  --color-surface-muted: var(--color-paper-200);
+  --color-fg: var(--color-ink-900);
+  --color-fg-muted: var(--color-ink-600);
+  --color-border: var(--color-paper-300);
+  --color-border-strong: var(--color-ink-500);
+  --color-primary: var(--color-son-600);
+  --color-primary-hover: var(--color-son-700);
+  --color-primary-soft: var(--color-son-50);
+  --color-on-primary: #FFFFFF;
+  --color-accent-line: var(--color-dong-400);
+  --color-accent-text: var(--color-dong-700);
+  --color-ring: var(--color-son-600);
+  --color-danger: #B42318;
+  --color-warning: #B45309;
+  --color-success: #1F6F43;
+  --color-info: #1D4F91;
+
+  /* Chi họ — gán theo thứ tự, lặp vòng; luôn kèm nhãn chữ */
+  --color-chi-1: #8B2E2A;
+  --color-chi-2: #3B4A7A;
+  --color-chi-3: #4D6B4F;
+  --color-chi-4: #9A5B13;
+  --color-chi-5: #7A3E8C;
+  --color-chi-6: #2F6B73;
+  --color-chi-none: #78716C;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-xs: 0 1px 2px rgb(28 25 23 / 0.06);
+  --shadow-sm: 0 2px 6px rgb(28 25 23 / 0.08);
+  --shadow-md: 0 8px 24px rgb(28 25 23 / 0.10);
+  --shadow-lg: 0 16px 48px rgb(28 25 23 / 0.14);
+
+  --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    /* Header dính cao tối đa 64px: không che phần tử đang focus/cuộn tới */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-bg font-sans text-base/relaxed text-fg antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-serif;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

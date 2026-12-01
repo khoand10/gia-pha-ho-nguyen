@@ -30,14 +30,15 @@ import {
   type TreeFilter,
 } from './treeModel'
 import { useMediaQuery, useReducedMotion } from './useMediaQuery'
+import { useTheme } from '../../theme/theme'
 
 const sizeOf = (el: HTMLElement | null) => ({ width: el?.clientWidth ?? 1024, height: el?.clientHeight ?? 768 })
 
 const nodeTypes: NodeTypes = { person: PersonNode, union: UnionNode }
 const edgeTypes: EdgeTypes = { spouse: SpouseEdge }
-// React Flow v13 dùng `color-scheme: light dark` + light-dark(): trên máy bật Dark Mode, minimap/attribution chuyển nền đen.
-// Website chỉ có giao diện sáng (chế độ tối là P1) nên ép color-scheme sáng cho canvas.
-const canvasStyle = { '--xy-background-color': 'transparent', colorScheme: 'light' } as CSSProperties
+// React Flow v13 đổi màu minimap/attribution qua `color-scheme` + light-dark(): ép theo chế độ màu của site (F24),
+// không để nó tự theo máy khi người dùng đã chọn Sáng/Tối.
+const canvasStyle = (theme: 'light' | 'dark') => ({ '--xy-background-color': 'transparent', colorScheme: theme }) as CSSProperties
 
 export interface FocusRequest {
   id: number
@@ -127,6 +128,7 @@ function CanvasInner({
 }: TreeCanvasProps) {
   const { setCenter, getZoom, getViewport, setViewport, zoomIn, zoomOut, fitView } = useReactFlow()
   const isDesktop = useMediaQuery('(min-width: 64rem)')
+  const { theme } = useTheme()
   const reducedMotion = useReducedMotion()
   const duration = reducedMotion ? 0 : 450
   const [ready, setReady] = useState(false)
@@ -206,7 +208,7 @@ function CanvasInner({
         return { ...common, type: 'spouse', source: String(e.source), sourceHandle: 'r', target: String(e.target), targetHandle: 'l', data: { state } }
       }
       const style = {
-        stroke: state === 'highlight' ? 'var(--color-primary)' : 'var(--color-ink-500)',
+        stroke: state === 'highlight' ? 'var(--color-primary)' : 'var(--color-border-strong)',
         strokeWidth: state === 'highlight' ? 2.5 : 1.5,
         opacity: state === 'highlight' ? 1 : state === 'dim' ? 0.2 : 0.6,
       }
@@ -342,7 +344,7 @@ function CanvasInner({
         minZoom={MIN_ZOOM}
         maxZoom={1.5}
         attributionPosition="bottom-center"
-        style={canvasStyle}
+        style={canvasStyle(theme)}
       >
         <MiniMap
           pannable
@@ -350,7 +352,7 @@ function CanvasInner({
           ariaLabel="Bản đồ thu nhỏ của cây gia phả"
           nodeColor={(n) => (n.type === 'person' ? (n.data as PersonNodeData).chiColor : 'transparent')}
           bgColor="var(--color-surface)"
-          maskColor="color-mix(in srgb, var(--color-paper-200) 70%, transparent)"
+          maskColor="color-mix(in srgb, var(--color-surface-muted) 70%, transparent)"
           maskStrokeColor="var(--color-border-strong)"
           maskStrokeWidth={2}
           className="hidden! rounded-lg border border-border shadow-sm xl:block!"

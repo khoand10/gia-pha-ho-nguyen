@@ -5,6 +5,15 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FAF7F2" />
+    <script>
+      // F24: gắn chế độ màu trước khi vẽ để không nháy; khớp với src/theme/theme.ts.
+      try {
+        var t = localStorage.getItem('theme')
+      } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      document.documentElement.dataset.theme = t
+      if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#16130F')
+    </script>
     <meta name="description" content="Gia phả dòng họ Nguyễn — cây gia phả, thành viên và sự kiện dòng họ." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

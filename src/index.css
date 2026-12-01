@@ -63,7 +63,43 @@
   --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+/* Chế độ tối (F24) — bảng token ở docs/DESIGN_SYSTEM.md §2.4. data-theme do index.html + src/theme/theme.ts gắn. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #16130F;
+  --color-surface: #211D18;
+  --color-surface-muted: #2B2620;
+  --color-fg: #F5F0E6;
+  --color-fg-muted: #A8A29E;
+  --color-border: #3A342C;
+  --color-border-strong: #7D746A;
+  --color-primary: #E08A7F;
+  --color-primary-hover: #EA9E94;
+  --color-primary-soft: #3A2420;
+  --color-on-primary: #16130F;
+  --color-accent-line: #9C7D4E;
+  --color-accent-text: #D4B483;
+  --color-ring: #E08A7F;
+  --color-danger: #F28B82;
+  --color-warning: #E8A55A;
+  --color-success: #7CC79A;
+  --color-info: #8AB4F0;
+
+  --color-chi-1: #D0706A;
+  --color-chi-2: #8494CC;
+  --color-chi-3: #86A889;
+  --color-chi-4: #D08F45;
+  --color-chi-5: #B47FC4;
+  --color-chi-6: #5FA3AC;
+  --color-chi-none: #8F8780;
+}
+
 @layer base {
+  /* Tailwind nhúng sẵn màu bóng (ink-900, rất mờ) vào class shadow-*: trên nền tối thay bằng đen đậm hơn. */
+  :where(:root[data-theme="dark"] *) {
+    --tw-shadow-color: rgb(0 0 0 / 0.4);
+  }
+
   html {
     color-scheme: light;
     -webkit-tap-highlight-color: transparent;

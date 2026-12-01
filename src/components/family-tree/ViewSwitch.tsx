@@ -22,7 +22,7 @@ export function ViewSwitch({ view, onViewChange, className = '' }: ViewSwitchPro
           type="button"
           aria-pressed={view === v.value}
           onClick={() => onViewChange(v.value)}
-          className={`h-9 flex-1 cursor-pointer rounded-md px-3 text-[15px] font-medium transition-colors duration-150 sm:flex-none sm:px-4 ${
+          className={`h-11 flex-1 cursor-pointer rounded-md px-3 text-[15px] font-medium transition-colors duration-150 sm:flex-none sm:px-4 lg:h-9 ${
             view === v.value ? 'bg-surface text-primary shadow-xs' : 'text-fg-muted hover:text-fg'
           }`}
         >

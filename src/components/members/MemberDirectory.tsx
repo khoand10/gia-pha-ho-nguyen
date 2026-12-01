@@ -416,10 +416,18 @@ export function MemberDirectory({ data }: { data: FamilyData }) {
           {activeCount > 0 && (
             <button
               type="button"
-              onClick={() => {
-                setParam("doi", null);
-                setParam("chi", null);
-              }}
+              onClick={() =>
+                // Một lần setParams: hai lần liên tiếp sẽ ghi đè nhau (cùng đọc params của lần render này).
+                setParams(
+                  (p) => {
+                    const next = new URLSearchParams(p);
+                    next.delete("doi");
+                    next.delete("chi");
+                    return next;
+                  },
+                  { replace: true },
+                )
+              }
               className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-md border border-border-strong bg-surface px-4 text-[15px] font-medium transition-colors duration-150 hover:bg-surface-muted"
             >
               Xóa bộ lọc

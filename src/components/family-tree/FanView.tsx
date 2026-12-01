@@ -63,6 +63,8 @@ export function FanView({ graph, chiColors, chiOptions, filter, selectedId, onOp
   const [boxRef, boxSize] = useFitSize()
   const groupRef = useRef<SVGGElement>(null)
   const pointerType = useRef('mouse')
+  // Lát vừa chạm lần đầu (cảm ứng). Dùng ref thay vì state `preview` vì focus khi chạm cũng đặt preview trước click.
+  const touchArmed = useRef<number | null>(null)
 
   const roots = useMemo(() => fanRoots(graph), [graph])
   const defaultCenter = roots.length === 1 ? roots[0] : null
@@ -127,8 +129,13 @@ export function FanView({ graph, chiColors, chiOptions, filter, selectedId, onOp
 
   const onSliceClick = (id: number) => {
     // Chuột: bấm là làm tâm. Cảm ứng: chạm lần đầu để xem thông tin, chạm lần nữa để làm tâm.
-    if (pointerType.current === 'touch' && preview !== id) setPreview(id)
-    else recenter(id)
+    if (pointerType.current === 'touch' && touchArmed.current !== id) {
+      touchArmed.current = id
+      setPreview(id)
+    } else {
+      touchArmed.current = null
+      recenter(id)
+    }
   }
   const onSliceKey = (e: KeyboardEvent, id: number) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -205,7 +212,10 @@ export function FanView({ graph, chiColors, chiOptions, filter, selectedId, onOp
                 pointerType.current = e.pointerType
               }}
             >
-              <rect width={VIEW} height={VIEW} fill="transparent" onClick={() => setPreview(null)} />
+              <rect width={VIEW} height={VIEW} fill="transparent" onClick={() => {
+                  touchArmed.current = null
+                  setPreview(null)
+                }} />
               <g ref={groupRef} style={{ transformOrigin: `${CENTER}px ${CENTER}px` }}>
                 {slices.map((s) => {
                   const m = graph.byId.get(s.id)!

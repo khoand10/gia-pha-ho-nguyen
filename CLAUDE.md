@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Vite `react-ts` scaffold (React 19, Vite 8, TypeScript 6 — `strict` is on by default, ESLint 10), template demo removed, stack dependencies installed and Tailwind tokens configured. Layout, routing and the Home page are built; other pages are "under construction" placeholders. Git repo initialized (`main`, no remote yet); Vite `base` and the GitHub Actions workflow are still pending (need the repo name). Specs live in `docs/` (all in Vietnamese).
+Vite `react-ts` scaffold (React 19, Vite 8, TypeScript 6 — `strict` is on by default, ESLint 10), template demo removed, stack dependencies installed and Tailwind tokens configured. Home, tree (`/gia-pha`, incl. fan view), members directory and member family pages are built; Events is still a placeholder. Remote `origin` = github.com/khoand10/gia-pha-ho-nguyen; Vite `base` is `/gia-pha-ho-nguyen/`; `.github/workflows/deploy.yml` builds on push to `main` and deploys to GitHub Pages (CSV URLs come from repo Actions variables `VITE_MEMBERS_CSV_URL` / `VITE_MARRIAGES_CSV_URL`). Specs live in `docs/` (all in Vietnamese).
 
 Local data config: copy `.env.example` to `.env.local` and fill the two Published CSV URLs (typed in `src/env.d.ts`).
 
